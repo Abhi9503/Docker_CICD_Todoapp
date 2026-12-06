@@ -5,7 +5,7 @@ resources:
 - repo: self
 
 variables:
-  dockerRegistryServiceConnection: 'AZ_Service_Connection'
+  dockerRegistryServiceConnection: 'ACR-Connection'
   imageRepository: 'to_do_app_img'
   containerRegistry: 'todoappdsad-hsc7f0dbgfdgh5dg.azurecr.io'
   dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile'
@@ -23,7 +23,7 @@ stages:
     steps:
     - task: AzureCLI@2
       inputs:
-        azureSubscription: 'Azure subscription 1'
+        azureSubscription: 'AZ_Service_Connection'
         scriptType: 'bash'
         scriptLocation: 'inlineScript'
         inlineScript: 'az acr login --name=$(containerRegistry)'
@@ -38,7 +38,7 @@ stages:
           $(tag)
     - task: AzureCLI@2
       inputs:
-        azureSubscription: 'Azure subscription 1'
+        azureSubscription: 'AZ_Service_Connection'
         scriptType: 'bash'
         scriptLocation: 'inlineScript'
         inlineScript: |
