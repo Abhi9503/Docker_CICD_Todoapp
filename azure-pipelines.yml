@@ -46,6 +46,7 @@ stages:
           --name day10app \
           --resource-group TO-DO-APP \
           --image $(containerRegistry)/$(imageRepository):$(tag) \
+          --os-type Linux
           --registry-login-server $(containerRegistry) \
           --registry-username 'todoappdsad'  \
           --registry-password 'Er8WY7QwZF1LetXOti5DO1JXpxgKJQLcGw7M4TMBiTah8gO5KcROJQQJ99CLACGhslBEqg7NAAACAZCRX9mT' \
