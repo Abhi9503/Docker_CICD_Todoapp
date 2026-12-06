@@ -54,7 +54,6 @@ stages:
             --registry-login-server $(containerRegistry) \
             --registry-username $(ACR_USERNAME) \
             --registry-password $(ACR_PASSWORD) \
-            --dns-name-label aci-demo-piyush101 \
             --os-type Linux \
             --ip-address Public \
             --ports 80 \
