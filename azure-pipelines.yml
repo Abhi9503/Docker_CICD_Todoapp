@@ -57,4 +57,6 @@ stages:
             --dns-name-label aci-demo-piyush101 \
             --os-type Linux \
             --ip-address Public \
-            --ports 80
+            --ports 80 \
+            --cpu 1 \
+            --memory 1.5
