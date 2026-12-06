@@ -7,6 +7,7 @@ resources:
 
 variables:
   dockerRegistryServiceConnection: 'ACR-Connection'
+  azarmserviceconnection: 'AZ_Service_Connection'
   imageRepository: 'to_do_app_img'
   containerRegistry: 'todoappdsad-hsc7f0dbgfdgh5dg.azurecr.io'
   dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile'
@@ -43,7 +44,7 @@ stages:
     - task: AzureCLI@2
       displayName: 'Deploy to Azure Container Instance'
       inputs:
-        azureSubscription: 'AZ_Service_Connection'
+        azureSubscription: $(azarmserviceconnection)
         scriptType: 'bash'
         scriptLocation: 'inlineScript'
         inlineScript: |
